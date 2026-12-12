@@ -1,5 +1,7 @@
 package com.example.demo;
 
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -7,7 +9,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class MainController {
 
 	@GetMapping("/")
-	public String main() {
+	public String main(HttpSession session) {
+		if (session.getAttribute("loginUser") == null) {
+			return "redirect:/login";
+		}
 		return "main";
 	}
 }
