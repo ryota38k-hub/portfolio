@@ -47,7 +47,7 @@ public class AuthController {
 		}
 		User user = new User(null, name, loginId, passwordEncoder.encode(password));
 		userRepository.insert(user);
-		return "redirect:/login";
+		return "redirect:/";
 	}
 
 	@GetMapping("/login")
