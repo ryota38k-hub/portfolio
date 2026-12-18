@@ -1,0 +1,71 @@
+package com.example.demo.controller;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeParseException;
+
+import jakarta.servlet.http.HttpSession;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.example.demo.model.Event;
+import com.example.demo.model.User;
+import com.example.demo.repository.EventRepository;
+
+@Controller
+
+public class EventController {
+	private final EventRepository eventRepository;
+
+	public EventController(EventRepository eventRepository) {
+		this.eventRepository = eventRepository;
+	}
+
+	@GetMapping("/events/new")
+	public String newEvent(HttpSession session, Model model) {
+
+		if (session.getAttribute("loginUser") == null) {
+			return "redirect:/login?reason=addEvent";
+		}
+
+		LocalDate today = LocalDate.now(ZoneId.of("Asia/Tokyo"));
+		model.addAttribute("initialDate", today);
+		return "event-form";
+	}
+
+	@PostMapping("/events")
+	public String create(@RequestParam String title,
+			@RequestParam String eventDate,
+			HttpSession session) {
+
+		User loginUser = (User) session.getAttribute("loginUser");
+		if (loginUser == null) {
+			return "redirect:/login?reason=addEvent";
+		}
+
+		LocalDate date;
+		try {
+			date = LocalDate.parse(eventDate);
+		} catch (DateTimeParseException e) {
+			return "redirect:/events/new";
+		}
+
+		if (title.isEmpty()) {
+			return "redirect:/events/new";
+		}
+
+		Event event = new Event();
+
+		event.setTitle(title);
+		event.setEventDate(date);
+		event.setCreatedBy(loginUser.getId());
+
+		eventRepository.insert(event);
+
+		return "redirect:/?year=" + date.getYear() + "&month=" + date.getMonthValue();
+	}
+}
