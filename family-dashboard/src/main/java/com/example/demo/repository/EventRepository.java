@@ -1,5 +1,10 @@
 package com.example.demo.repository;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -18,12 +23,44 @@ public class EventRepository {
 		String sql = "INSERT INTO events (title, event_date, start_time, end_time, all_day, category_id, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)";
 		jdbcTemplate.update(sql,
 				event.getTitle(),
-				event.getEventDate(), 
+				event.getEventDate(),
 				event.getStartTime(),
-				event.getEndTime(), 
+				event.getEndTime(),
 				event.isAllDay(),
 				event.getCategoryId(),
 				event.getCreatedBy());
 
+	}
+
+	public List<Event> findBetween(LocalDate start, LocalDate end) {
+		String sql = "SELECT id, title, event_date, start_time, end_time, all_day, category_id, created_by FROM events "
+				+ "WHERE event_date BETWEEN ? AND ? ORDER BY event_date, id";
+
+		List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql, start, end);
+
+		List<Event> events = new ArrayList<>();
+		for (Map<String, Object> row : rows) {
+			Event event = new Event();
+
+			event.setId(((Number) row.get("id")).longValue());
+			event.setTitle((String) row.get("title"));
+			event.setEventDate(((java.sql.Date) row.get("event_date")).toLocalDate());
+
+			java.sql.Time startSql = (java.sql.Time) row.get("start_time");
+			java.sql.Time endSql = (java.sql.Time) row.get("end_time");
+			if (startSql != null) {
+				event.setStartTime(startSql.toLocalTime());
+			}
+			if (endSql != null) {
+				event.setEndTime(endSql.toLocalTime());
+			}
+
+			event.setAllDay((Boolean) row.get("all_day"));
+			event.setCategoryId((Long) row.get("category_id"));
+			event.setCreatedBy(((Number) row.get("created_by")).longValue());
+
+			events.add(event);
+		}
+		return events;
 	}
 }

@@ -1,6 +1,7 @@
 package com.example.demo.model;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,4 +13,5 @@ public class CalendarDay {
 	private LocalDate date;
 	private boolean currentMonth;
 	private boolean today;
+	private List<Event> events;
 }

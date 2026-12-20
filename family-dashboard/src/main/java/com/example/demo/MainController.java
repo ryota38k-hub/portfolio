@@ -13,10 +13,17 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.model.CalendarDay;
-
+import com.example.demo.model.Event;
+import com.example.demo.repository.EventRepository;
 
 @Controller
 public class MainController {
+	
+	private final EventRepository eventRepository;
+	
+	public MainController(EventRepository eventRepository) {
+		this.eventRepository = eventRepository;
+	}
 
 	@GetMapping("/")
 	public String main(
@@ -47,9 +54,21 @@ public class MainController {
 			boolean currentMonth = YearMonth.from(date).equals(displayMonth);
 			boolean todayFlag = date.equals(today);
 
-			calendarDays.add(new CalendarDay(date, currentMonth, todayFlag));
+			calendarDays.add(new CalendarDay(date, currentMonth, todayFlag, new ArrayList<>()));
 		}
+		
+		LocalDate lastData = firstDate.plusDays(41);
+		List<Event> events = eventRepository.findBetween(firstDate,lastData);
+		
 
+		for(Event event : events) {
+			for (CalendarDay day : calendarDays) {
+				if (day.getDate().equals(event.getEventDate())) {
+					day.getEvents().add(event);
+				}
+			}
+		}
+		
 		model.addAttribute("calendarDays", calendarDays);
 		
 		
