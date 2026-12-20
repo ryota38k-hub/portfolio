@@ -14,4 +14,10 @@ public class CalendarDay {
 	private boolean currentMonth;
 	private boolean today;
 	private List<Event> events;
+	public int getOtherCount() {
+		if(events.size() > 3){
+			return events.size() - 3;
+		}
+		return 0;
+	}
 }

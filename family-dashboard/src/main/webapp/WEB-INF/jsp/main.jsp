@@ -18,7 +18,7 @@ body {
 .dashboard {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	grid-template-rows: 2fr 3fr;
+	grid-template-rows: minmax(0, 1fr)minmax(0, 3fr);
 	height: 100vh;
 	padding: 24px;
 	box-sizing: border-box;
@@ -29,11 +29,18 @@ body {
 	background: rgba(255, 255, 255, 0.12);
 	border-radius: 16px;
 	padding: 20px;
+	min-height: 0;
 }
 
 .clock {
-	font-size: 96px;
+	font-size: min(10.5vw,17vh);
 	font-weight: bold;
+	line-height: 1;
+	whire-space: nowrap;
+	font-variant-numeric: tablar-nums;
+	height: 100%;
+	display: flex;
+	align-items: center;
 }
 
 .calendar {
@@ -88,11 +95,17 @@ body {
 	font-weight: bold;
 }
 
-.event-title{
+.event-title {
+	font-size: 0.8em;
+	line-height: 1.2;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.event-more{
     font-size: 0.8em;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.2;
 }
 
 h2 {
@@ -129,11 +142,14 @@ h2 {
 					<div
 						class="day ${day.currentMonth ? '' : 'other-month'} ${day.today ? 'today' : ''}">
 						${day.date.dayOfMonth}
-						<c:forEach var="event" items="${day.events }">
+						<c:forEach var="event" items="${day.events }" end="2">
 							<div class="event-title">
 								<c:out value="${event.title }" />
 							</div>
 						</c:forEach>
+						<c:if test="${day.otherCount > 0 }">
+							<div class="event-more">他${day.otherCount }件</div>
+						</c:if>
 					</div>
 				</c:forEach>
 			</div>
@@ -149,8 +165,9 @@ h2 {
 			const now = new Date();
 			const hours = String(now.getHours()).padStart(2, "0");
 			const minutes = String(now.getMinutes()).padStart(2, "0");
+			const seconds = String(now.getSeconds()).padStart(2, "0");
 			document.getElementById("clock").textContent = hours + ":"
-					+ minutes;
+					+ minutes + ":" + seconds;
 		}
 		updateClock();
 		setInterval(updateClock, 1000);
