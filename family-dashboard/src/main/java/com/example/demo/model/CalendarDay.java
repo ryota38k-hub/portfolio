@@ -15,8 +15,8 @@ public class CalendarDay {
 	private boolean today;
 	private List<Event> events;
 	public int getOtherCount() {
-		if(events.size() > 3){
-			return events.size() - 3;
+		if(events.size() > 2){
+			return events.size() - 2;
 		}
 		return 0;
 	}

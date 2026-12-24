@@ -18,11 +18,11 @@ body {
 .dashboard {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	grid-template-rows: minmax(0, 1fr)minmax(0, 3fr);
+	grid-template-rows: minmax(0, 1.1fr)minmax(0, 2.9fr);
 	height: 100vh;
-	padding: 24px;
+	padding: 10px;
 	box-sizing: border-box;
-	gap: 16px;
+	gap: 8px;
 }
 
 .panel {
@@ -33,7 +33,7 @@ body {
 }
 
 .clock {
-	font-size: min(10.5vw,17vh);
+	font-size: min(10.5vw,22vh);
 	font-weight: bold;
 	line-height: 1;
 	whire-space: nowrap;
@@ -46,6 +46,10 @@ body {
 .calendar {
 	background: rgba(255, 255, 255, 0.88);
 	color: #222222;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	padding: 4px 16px;
 }
 
 .calendar-header {
@@ -67,23 +71,34 @@ body {
 .calendar-grid {
 	display: grid;
 	grid-template-columns: repeat(7, 1fr);
-	gap: 4px;
-	margin-top: 12px;
+	grid-template-rows: auto repeat(6,minmax(0,1fr));
+	gap: 1px;
+	margin-top: 2px;
 	text-align: center;
+	flex: 1;
+	min-height: 0;
+}
+
+.calendar-thader h2{
+    margin: 0;
+    line-height: 1.2;
 }
 
 .weekday {
 	font-weight: bold;
+	line-height: 1.2;
 }
 
 .day {
-	min-height: 42px;
-	padding: 4px;
+	min-height: 0px;
+	padding: 0px;
 	border: 3px solid transparent;
 	border-radius: 8px;
 	background: rgba(0, 0, 0, 0.05);
 	box-sizing: border-box;
 	min-width: 0;
+	overflow: hidden;
+	line-height: 1.1;
 }
 
 .other-month {
@@ -96,17 +111,25 @@ body {
 }
 
 .event-title {
-	font-size: 0.8em;
-	line-height: 1.2;
+	font-size: 0.75em;
+	line-height: 1.1;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 
-.event-more{
-    font-size: 0.8em;
-    line-height: 1.2;
+.event-title a {
+    color: inherit;
+    text-decoration: none;
+
 }
+
+.event-more{
+    font-size: 0.75em;
+    line-height: 1.1;
+}
+
+
 
 h2 {
 	margin-top: 0;
@@ -142,9 +165,9 @@ h2 {
 					<div
 						class="day ${day.currentMonth ? '' : 'other-month'} ${day.today ? 'today' : ''}">
 						${day.date.dayOfMonth}
-						<c:forEach var="event" items="${day.events }" end="2">
+						<c:forEach var="event" items="${day.events }" end="1">
 							<div class="event-title">
-								<c:out value="${event.title }" />
+								<a href="/events/detail?id=${event.id }&year=${displayYear}&month=${displayMonth}"><c:out value="${event.title }" /></a>
 							</div>
 						</c:forEach>
 						<c:if test="${day.otherCount > 0 }">

@@ -62,5 +62,35 @@ public class EventRepository {
 			events.add(event);
 		}
 		return events;
+	    }
+
+	public Event findById(Long id) {
+		String sql = "SELECT id, title, event_date, start_time, end_time, all_day, category_id, created_by FROM events WHERE id = ?";
+		List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql, id);
+		if (rows.isEmpty()) {
+			return null;
+		}
+		Map<String, Object> row = rows.get(0);
+		Event event = new Event();
+
+		event.setId(((Number) row.get("id")).longValue());
+		event.setTitle((String) row.get("title"));
+		event.setEventDate(((java.sql.Date) row.get("event_date")).toLocalDate());
+
+		java.sql.Time startSql = (java.sql.Time) row.get("start_time");
+		java.sql.Time endSql = (java.sql.Time) row.get("end_time");
+		if (startSql != null) {
+			event.setStartTime(startSql.toLocalTime());
+
+		}
+		if (endSql != null) {
+			event.setEndTime(endSql.toLocalTime());
+		}
+
+		event.setAllDay((Boolean) row.get("all_day"));
+		event.setCategoryId((Long) row.get("category_id"));
+		event.setCreatedBy(((Number) row.get("created_by")).longValue());
+
+		return event;
 	}
 }

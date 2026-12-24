@@ -68,4 +68,37 @@ public class EventController {
 
 		return "redirect:/?year=" + date.getYear() + "&month=" + date.getMonthValue();
 	}
+	
+	@GetMapping("/events/detail")
+	public String detail(@RequestParam Long id,
+			@RequestParam(required = false)Integer year,
+			@RequestParam(required = false)Integer month,
+			Model model) {
+	Event event = eventRepository.findById(id);
+	if (event == null) {
+		return "redirect:/";
+	}
+	
+	int backYear;
+	if (year == null) {
+		backYear = event.getEventDate().getYear();
+	} else {
+		backYear = year;
+	}
+	
+	int backMonth;
+	if (month == null) {
+		backMonth = event.getEventDate().getMonthValue();
+	} else {
+		backMonth = month;
+	}
+	
+	
+	model.addAttribute("event", event);
+	model.addAttribute("backYear",backYear);
+	model.addAttribute("backMonth",backMonth);
+	return"event-detail";
+	
+	}
+	
 }
