@@ -20,20 +20,19 @@ public class EventRepository {
 	}
 
 	public void insert(Event event) {
-		String sql = "INSERT INTO events (title, event_date, start_time, end_time, all_day, category_id, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)";
+		String sql = "INSERT INTO events (title, event_date, start_time, end_time, category_id, created_by) VALUES (?, ?, ?, ?, ?, ?)";
 		jdbcTemplate.update(sql,
 				event.getTitle(),
 				event.getEventDate(),
 				event.getStartTime(),
 				event.getEndTime(),
-				event.isAllDay(),
 				event.getCategoryId(),
 				event.getCreatedBy());
 
 	}
 
 	public List<Event> findBetween(LocalDate start, LocalDate end) {
-		String sql = "SELECT id, title, event_date, start_time, end_time, all_day, category_id, created_by FROM events "
+		String sql = "SELECT id, title, event_date, start_time, end_time, category_id, created_by FROM events "
 				+ "WHERE event_date BETWEEN ? AND ? ORDER BY event_date, id";
 
 		List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql, start, end);
@@ -55,7 +54,6 @@ public class EventRepository {
 				event.setEndTime(endSql.toLocalTime());
 			}
 
-			event.setAllDay((Boolean) row.get("all_day"));
 			event.setCategoryId((Long) row.get("category_id"));
 			event.setCreatedBy(((Number) row.get("created_by")).longValue());
 
@@ -65,7 +63,7 @@ public class EventRepository {
 	    }
 
 	public Event findById(Long id) {
-		String sql = "SELECT id, title, event_date, start_time, end_time, all_day, category_id, created_by FROM events WHERE id = ?";
+		String sql = "SELECT id, title, event_date, start_time, end_time, category_id, created_by FROM events WHERE id = ?";
 		List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql, id);
 		if (rows.isEmpty()) {
 			return null;
@@ -87,7 +85,6 @@ public class EventRepository {
 			event.setEndTime(endSql.toLocalTime());
 		}
 
-		event.setAllDay((Boolean) row.get("all_day"));
 		event.setCategoryId((Long) row.get("category_id"));
 		event.setCreatedBy(((Number) row.get("created_by")).longValue());
 

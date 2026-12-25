@@ -39,4 +39,14 @@ public class UserRepository {
 				"SELECT COUNT(*) FROM users", Integer.class);
 		return count == null ? 0 : count;
 	}
+	
+	public String findNameById(Long id) {
+		List<String> names = jdbcTemplate.queryForList(
+				"SELECT name FROM users WHERE id = ?",String.class, id);
+		if (names.isEmpty()) {
+			return null;
+		}
+		return names.get(0);
+	}
+	
 }

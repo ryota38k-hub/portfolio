@@ -17,7 +17,6 @@ public class Event {
 	private LocalDate eventDate;
 	private LocalTime startTime;
 	private LocalTime endTime;
-	private boolean allDay;
 	private Long categoryId;
 	private Long createdBy;
 }

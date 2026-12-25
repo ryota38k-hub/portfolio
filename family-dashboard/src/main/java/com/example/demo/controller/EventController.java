@@ -15,14 +15,18 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.example.demo.model.Event;
 import com.example.demo.model.User;
 import com.example.demo.repository.EventRepository;
+import com.example.demo.repository.UserRepository;
 
 @Controller
 
 public class EventController {
 	private final EventRepository eventRepository;
+	private final UserRepository userRepository;
 
-	public EventController(EventRepository eventRepository) {
+	public EventController(EventRepository eventRepository,
+			UserRepository userRepository) {
 		this.eventRepository = eventRepository;
+		this.userRepository = userRepository;
 	}
 
 	@GetMapping("/events/new")
@@ -93,7 +97,8 @@ public class EventController {
 		backMonth = month;
 	}
 	
-	
+	String creatorName = userRepository.findNameById(event.getCreatedBy());
+	model.addAttribute("creatorName",creatorName);
 	model.addAttribute("event", event);
 	model.addAttribute("backYear",backYear);
 	model.addAttribute("backMonth",backMonth);

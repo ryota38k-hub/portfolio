@@ -16,7 +16,6 @@ CREATE TABLE IF NOT EXISTS events (
     event_date DATE NOT NULL,
     start_time TIME,
     end_time TIME,
-    all_day BOOLEAN NOT NULL,
     category_id BIGINT,
     created_by BIGINT NOT NULL,
     FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL,
