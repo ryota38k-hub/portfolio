@@ -30,14 +30,22 @@ public class EventController {
 	}
 
 	@GetMapping("/events/new")
-	public String newEvent(HttpSession session, Model model) {
+	public String newEvent(@RequestParam(required = false)String date,
+			HttpSession session, Model model) {
 
 		if (session.getAttribute("loginUser") == null) {
 			return "redirect:/login?reason=addEvent";
 		}
-
-		LocalDate today = LocalDate.now(ZoneId.of("Asia/Tokyo"));
-		model.addAttribute("initialDate", today);
+		
+		LocalDate initialDate = LocalDate.now(ZoneId.of("Asia/Tokyo"));
+		if(date != null) {
+			try {
+				initialDate = LocalDate.parse(date);
+			} catch (DateTimeParseException e) {
+				//日付に直せなかったので、今日のままにする
+			}
+	    }
+		model.addAttribute("initialDate", initialDate);
 		return "event-form";
 	}
 

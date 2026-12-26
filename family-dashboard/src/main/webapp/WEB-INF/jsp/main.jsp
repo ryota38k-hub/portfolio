@@ -62,6 +62,15 @@ body {
 	margin: 0;
 }
 
+.add-event{
+    margin-left: auto;
+    padding: 0 16px;
+    font-size: 1.5em;
+    line-height: 1;
+    color: inherit;
+    text-decoration: none;
+}
+
 .calendar-arrow {
 	color: #222222;
 	font-size: 24px;
@@ -121,7 +130,12 @@ body {
 .event-title a {
     color: inherit;
     text-decoration: none;
+}
 
+.date-link{
+    display: block;
+    color: inherit;
+    text-decoration: none;
 }
 
 .event-more{
@@ -152,6 +166,7 @@ h2 {
 				<h2>${displayYear}年${displayMonth}月</h2>
 				<a class="calendar-arrow"
 					href="/?year=${nextYear}&month=${nextMonth}">＞</a>
+				<a class="add-event"href="/events/new">+</a>
 			</div>
 			<div class="calendar-grid">
 				<div class="weekday">日</div>
@@ -164,7 +179,7 @@ h2 {
 				<c:forEach var="day" items="${calendarDays}">
 					<div
 						class="day ${day.currentMonth ? '' : 'other-month'} ${day.today ? 'today' : ''}">
-						${day.date.dayOfMonth}
+						<a class="date-link" href="/events/new?date=${day.date}">${day.date.dayOfMonth}</a>
 						<c:forEach var="event" items="${day.events }" end="1">
 							<div class="event-title">
 								<a href="/events/detail?id=${event.id }&year=${displayYear}&month=${displayMonth}"><c:out value="${event.title }" /></a>
