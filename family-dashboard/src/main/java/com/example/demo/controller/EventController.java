@@ -1,6 +1,7 @@
 package com.example.demo.controller;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeParseException;
 
@@ -16,6 +17,8 @@ import com.example.demo.model.Event;
 import com.example.demo.model.User;
 import com.example.demo.repository.EventRepository;
 import com.example.demo.repository.UserRepository;
+
+
 
 @Controller
 
@@ -52,6 +55,8 @@ public class EventController {
 	@PostMapping("/events")
 	public String create(@RequestParam String title,
 			@RequestParam String eventDate,
+			@RequestParam(required = false)String startTime,
+			@RequestParam(required = false)String endTime,
 			HttpSession session) {
 
 		User loginUser = (User) session.getAttribute("loginUser");
@@ -74,11 +79,24 @@ public class EventController {
 
 		event.setTitle(title);
 		event.setEventDate(date);
+		event.setStartTime(toTime(startTime));
+		event.setEndTime(toTime(endTime));
 		event.setCreatedBy(loginUser.getId());
 
 		eventRepository.insert(event);
 
 		return "redirect:/?year=" + date.getYear() + "&month=" + date.getMonthValue();
+	}
+	
+	private LocalTime toTime(String text) {
+		if (text == null || text.isEmpty()) {
+			return null;
+		}
+		try {
+			return LocalTime.parse(text);
+		} catch (DateTimeParseException e) {
+			return null;
+		}
 	}
 	
 	@GetMapping("/events/detail")

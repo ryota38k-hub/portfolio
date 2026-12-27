@@ -11,6 +11,7 @@
 <h1><c:out value="${event.title }" /></h1>
 <p>登録者：<c:out value="${creatorName}" /></p>
 <p>${event.eventDate.year }年${event.eventDate.monthValue }月${event.eventDate.dayOfMonth }日</p>
+<p>${event.timeText}</p>
 <p><a href="/"?year=${backYear}&month=${backMonth }">カレンダーへ戻る</a></p>
 </body>
 </html>

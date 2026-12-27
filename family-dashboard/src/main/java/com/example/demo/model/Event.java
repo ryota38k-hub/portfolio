@@ -19,4 +19,17 @@ public class Event {
 	private LocalTime endTime;
 	private Long categoryId;
 	private Long createdBy;
+	
+	public String getTimeText() {
+		if (startTime == null && endTime == null) {
+			return "終日";
+		}
+		if (endTime == null) {
+			return startTime + "～";
+		}
+		if (startTime == null) {
+			return "～" + endTime;
+		}
+		return startTime + "～" + endTime;
+	}
 }

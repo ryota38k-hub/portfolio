@@ -20,8 +20,34 @@
       <input type="date" name="eventDate" value="${initialDate}">
     </label>
   </p>
+  <p>
+    <label>
+      <input type="checkbox" id="allDay"> 終日
+    </label>
+  </p>
+  <p>
+    <label>開始時刻<br>
+      <input type="time" id="startTime" name="startTime" >
+    </label>
+  </p>
+  <p>
+    <label>終了時刻<br>
+      <input type="time" id="endTime" name="endTime">
+    </label>
+  </p>
   <button type="submit">保存</button>
 </form>
+
+<script>
+  const allDay = document.getElementById("allDay");
+  const startTime = document.getElementById("startTime");
+  const endTime = document.getElementById("endTime");
+
+  allDay.addEventListener("change",function(){
+	  startTime.disabled = allDay.checked;
+	  endTime.disabled = allDay.checked;
+	  });
+</script>
 
 </body>
 </html>
