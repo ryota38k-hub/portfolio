@@ -8,7 +8,7 @@
 </head>
 <body>
 <h1>予定を登録</h1>
-
+<p>${error}</p>
 <form action="/events" method="post">
   <p>
     <label>タイトル<br>

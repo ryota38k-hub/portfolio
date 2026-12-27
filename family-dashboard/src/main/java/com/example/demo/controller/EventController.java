@@ -57,7 +57,7 @@ public class EventController {
 			@RequestParam String eventDate,
 			@RequestParam(required = false)String startTime,
 			@RequestParam(required = false)String endTime,
-			HttpSession session) {
+			HttpSession session,Model model) {
 
 		User loginUser = (User) session.getAttribute("loginUser");
 		if (loginUser == null) {
@@ -75,6 +75,15 @@ public class EventController {
 			return "redirect:/events/new";
 		}
 
+		LocalTime start = toTime(startTime);
+		LocalTime end = toTime(endTime);
+		
+		if (start != null && end != null && end.isBefore(start)) {
+			model.addAttribute("initialDate",date);
+			model.addAttribute("error","終了時刻は開始時刻以降にしてください");
+			return "event-form";
+		}
+		
 		Event event = new Event();
 
 		event.setTitle(title);
