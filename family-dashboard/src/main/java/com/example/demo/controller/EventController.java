@@ -140,5 +140,82 @@ public class EventController {
 	return"event-detail";
 	
 	}
+	@GetMapping("/events/edit")
+	public String edit(@RequestParam Long id,
+			HttpSession session,Model model) {
+		
+		if(session.getAttribute("loginUser") == null) {
+			return "redirect:/login?reason=addEvent";
+		}
+		
+		Event event = eventRepository.findById(id);
+		if (event == null) {
+			return "redirect:/";
+		}
+		
+		model.addAttribute("event",event);
+		return "event-edit";
+	}
 	
+	@PostMapping("/events/edit")
+	public String update(@RequestParam Long id,
+			@RequestParam String title,
+			@RequestParam String eventDate,
+			@RequestParam (required = false)String startTime,
+			@RequestParam (required = false)String endTime,
+			HttpSession session,Model model) {
+		
+		if (session.getAttribute("loginUser")== null) {
+			return "redirect:/login?reason=addEvent";
+		}
+		
+		LocalDate date;
+		try {
+			date = LocalDate.parse(eventDate);
+		} catch (DateTimeParseException e) {
+			return "redirect:/events/edit?id=" + id;
+		}
+		
+		if(title.isEmpty()) {
+			return"redirect:/events/edit?id=" + id;
+		}
+		
+		LocalTime start = toTime(startTime);
+		LocalTime end = toTime(endTime);
+		
+		Event event = new Event();
+		event.setId(id);
+		event.setTitle(title);
+		event.setEventDate(date);
+		event.setStartTime(start);
+		event.setEndTime(end);
+		
+		if (start != null && end != null && end.isBefore(start)) {
+			model.addAttribute("event",event);
+			model.addAttribute("error","終了時刻は開始時刻以降にしてください");
+			return "event-edit";
+		}
+
+		eventRepository.update(event);
+		
+		return "redirect:/?year=" + date.getYear() + "&month=" + date.getMonthValue();
+	}
+	
+	@PostMapping("/events/delete")
+	public String delete(@RequestParam Long id,HttpSession session) {
+		
+		if(session.getAttribute("loginUser") == null) {
+			return "redirect:/login?reason=addEvent";
+		}
+		
+		Event event = eventRepository.findById(id);
+		if (event == null) {
+			return "redirect:/";
+		}
+		
+		eventRepository.delete(id);
+		
+		return "redirect:/?year=" + event.getEventDate().getYear()
+				+"&month=" + event.getEventDate().getMonthValue();
+	}
 }

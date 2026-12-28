@@ -30,6 +30,21 @@ public class EventRepository {
 				event.getCreatedBy());
 
 	}
+	
+	public void update(Event event) {
+		jdbcTemplate.update(
+				"UPDATE events SET title = ?,event_date = ?, start_time = ?, end_time = ? WHERE id = ?",
+				event.getTitle(),
+				event.getEventDate(),
+				event.getStartTime(),
+				event.getEndTime(),
+				event.getId());
+	}
+	
+	public void delete(Long id) {
+		jdbcTemplate.update(
+				"DELETE FROM events WHERE id = ?", id);
+	}
 
 	public List<Event> findBetween(LocalDate start, LocalDate end) {
 		String sql = "SELECT id, title, event_date, start_time, end_time, category_id, created_by FROM events "
