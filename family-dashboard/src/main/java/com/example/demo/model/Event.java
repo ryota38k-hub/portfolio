@@ -18,6 +18,7 @@ public class Event {
 	private LocalTime startTime;
 	private LocalTime endTime;
 	private Long categoryId;
+	private String categoryColor;
 	private Long createdBy;
 	
 	public String getTimeText() {

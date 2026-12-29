@@ -125,6 +125,10 @@ body {
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
+	border: 2px solid #9e9e9e;
+	border-radius: 6px;
+	padding: 0 4px;
+	margin: 1px 0;
 }
 
 .event-title a {
@@ -181,7 +185,7 @@ h2 {
 						class="day ${day.currentMonth ? '' : 'other-month'} ${day.today ? 'today' : ''}">
 						<a class="date-link" href="/events/new?date=${day.date}">${day.date.dayOfMonth}</a>
 						<c:forEach var="event" items="${day.events }" end="1">
-							<div class="event-title">
+							<div class="event-title" style="border-color: ${event.categoryColor}">
 								<a href="/events/detail?id=${event.id }&year=${displayYear}&month=${displayMonth}"><c:out value="${event.title }" /></a>
 							</div>
 						</c:forEach>

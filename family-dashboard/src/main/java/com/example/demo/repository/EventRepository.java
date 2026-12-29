@@ -47,8 +47,9 @@ public class EventRepository {
 	}
 
 	public List<Event> findBetween(LocalDate start, LocalDate end) {
-		String sql = "SELECT id, title, event_date, start_time, end_time, category_id, created_by FROM events "
-				+ "WHERE event_date BETWEEN ? AND ? ORDER BY event_date, id";
+		String sql = "SELECT events.id, events.title, events.event_date, events.start_time, events.end_time, events.category_id, events.created_by, categories.color AS category_color FROM events "
+				+ "LEFT JOIN categories ON events.category_id = categories.id "
+				+ "WHERE events.event_date BETWEEN ? AND ? ORDER BY events.event_date, events.id";
 
 		List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql, start, end);
 
@@ -70,6 +71,7 @@ public class EventRepository {
 			}
 
 			event.setCategoryId((Long) row.get("category_id"));
+			event.setCategoryColor((String) row.get("category_color"));
 			event.setCreatedBy(((Number) row.get("created_by")).longValue());
 
 			events.add(event);
